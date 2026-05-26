@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OKRs & Planejamento 12M — Franquia MM · Alpha Assessoria</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;600&family=Syne:wght@400;600;700;800&display=swap');
+
+        :root {
+            --amarelo: #F5C400;
+            --amarelo-l: #FFF8D6;
+            --preto: #111111;
+            --cinza-e: #F3F3F3;
+            --cinza-m: #CCCCCC;
+            --cinza-t: #777777;
+            --branco: #FFFFFF;
+            --verde: #22C55E;
+            --vermelho: #EF4444;
+            --shadow: 0 2px 12px rgba(0, 0, 0, 0.09);
+            --shadow-h: 0 8px 32px rgba(0, 0, 0, 0.16);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #E8E8E8;
+            font-family: 'Syne', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* TOPBAR */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            background: var(--preto);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            height: 52px;
+            border-bottom: 3px solid var(--amarelo);
+        }
+
+        .topbar-logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--amarelo);
+        }
+
+        .topbar-logo span {
+            color: var(--branco);
+            font-weight: 400;
+            font-size: .78rem;
+            margin-left: 5px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 4px;
+        }
+
+        .nav-tab {
+            font-family: 'DM Mono', monospace;
+            font-size: .68rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            border: none;
+            transition: all .2s;
+        }
+
+        .nav-tab.active {
+            background: var(--amarelo);
+            color: var(--preto);
+        }
+
+        .nav-tab:not(.active) {
+            background: rgba(255, 255, 255, .08);
+            color: var(--cinza-m);
+        }
+
+        .nav-tab:not(.active):hover {
+            background: rgba(255, 255, 255, .15);
+            color: var(--branco);
+        }
+
+        .topbar-badge {
+            background: var(--amarelo);
+            color: var(--preto);
+            font-size: .62rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-family: 'DM Mono', monospace;
+        }
+
+        /* SECTIONS */
+        .section {
+            display: none;
+            padding: 2.5rem 2rem 6rem;
+            animation: fadeUp .4s ease both;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* TÍTULOS */
+        .board-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .board-title h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--preto);
+            letter-spacing: -1px;
+        }
+
+        .board-title h1 em {
+            font-style: normal;
+            background: var(--amarelo);
+            padding: 0 8px;
+            border-radius: 4px;
+        }
+
+        .board-title p {
+            font-size: .8rem;
+            color: var(--cinza-t);
+            margin-top: 5px;
+            font-family: 'DM Mono', monospace;
+        }
+
+        .secao-label {
+            text-align: center;
+            font-size: .6rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--cinza-t);
+            margin-bottom: .9rem;
+            font-family: 'DM Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        /* CEO */
+        .card-ceo {
+            background: var(--preto);
+            border-radius: 14px;
+            padding: 1.4rem 1.8rem;
+            max-width: 740px;
+            margin: 0 auto;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--amarelo);
+        }
+
+        .card-ceo-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: .85rem;
+            flex-shrink: 0;
+        }
+
+        .av-ceo {
+            background: var(--amarelo);
+            color: var(--preto);
+        }
+
+        .av-mm {
+            background: var(--amarelo);
+            color: var(--preto);
+        }
+
+        .av-js {
+            background: #1E1E1E;
+            color: var(--amarelo);
+            border: 2px solid var(--amarelo);
+        }
+
+        .av-ca,
+        .av-ab {
+            background: #1E1E1E;
+            color: #AAA;
+            border: 2px solid #444;
+        }
+
+        .ceo-nome {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--branco);
+        }
+
+        .ceo-cargo {
+            font-size: .68rem;
+            color: var(--cinza-t);
+            font-family: 'DM Mono', monospace;
+        }
+
+        .obj-label {
+            font-size: .58rem;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            color: var(--amarelo);
+            margin-bottom: 4px;
+            font-family: 'DM Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .obj-text-ceo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--branco);
+            letter-spacing: -.5px;
+        }
+
+        .obj-text-ceo em {
+            color: var(--amarelo);
+            font-style: normal;
+        }
+
+        .krs-ceo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 1rem;
+        }
+
+        .kr-pill {
+            background: rgba(255, 255, 255, .07);
+            border: 1px solid rgba(255, 255, 255, .1);
+            color: var(--cinza-m);
+            font-size: .7rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-family: 'DM Mono', monospace;
+        }
+
+        .kr-pill.destaque {
+            background: var(--amarelo);
+            color: var(--preto);
+            border-color: var(--amarelo);
+            font-weight: 700;
+            box-shadow: 0 0 14px rgba(245, 196, 0, .35);
+        }
+
+        /* CONECTOR */
+        .connector {
+            display: flex;
+            justify-content: center;
+            margin: .6rem 0;
+        }
+
+        .connector-inner {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .c-line {
+            width: 2px;
+            height: 38px;
+            background: linear-gradient(to bottom, var(--amarelo), var(--cinza-m));
+        }
+
+        .c-arrow {
+            font-size: 11px;
+            color: var(--amarelo);
+            line-height: 1;
+        }
+
+        .c-tag {
+            position: absolute;
+            left: calc(50% + 14px);
+            top: 8px;
+            background: var(--amarelo);
+            color: var(--preto);
+            font-size: .58rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 10px;
+            white-space: nowrap;
+            font-family: 'DM Mono', monospace;
+        }
+
+        /* NOTA */
+        .nota-box {
+            max-width: 740px;
+            margin: 0 auto 1.4rem;
+            background: var(--branco);
+            border: 1.5px solid var(--amarelo);
+            border-radius: 10px;
+            padding: .8rem 1.1rem;
+            font-size: .73rem;
+            color: var(--cinza-t);
+            line-height: 1.6;
+        }
+
+        .nota-box strong {
+            color: var(--preto);
+        }
+
+        /* HIER */
+        .hier-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .hier-badge {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: .63rem;
+            font-family: 'DM Mono', monospace;
+            color: var(--cinza-t);
+        }
+
+        .hier-badge span {
+            background: var(--cinza-e);
+            padding: 2px 8px;
+            border-radius: 20px;
+            color: var(--preto);
+            font-weight: 600;
+        }
+
+        .hier-badge span.ativo {
+            background: var(--amarelo);
+            color: var(--preto);
+        }
+
+        /* LEGENDA */
+        .legenda {
+            display: flex;
+            justify-content: center;
+            gap: 1.4rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .leg-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: .7rem;
+            color: var(--cinza-t);
+            font-family: 'DM Mono', monospace;
+        }
+
+        .leg-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+        }
+
+        .dot-c {
+            background: var(--amarelo);
+        }
+
+        .dot-a {
+            background: var(--preto);
+        }
+
+        /* GRADE */
+        .grade-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.1rem;
+            max-width: 1100px;
+            margin: 0 auto 1.1rem;
+        }
+
+        /* CARD PESSOA */
+        .card-pessoa {
+            background: var(--branco);
+            border-radius: 12px;
+            padding: 1.3rem 1.4rem;
+            box-shadow: var(--shadow);
+            transition: all .22s;
+            border-top: 4px solid var(--cinza-m);
+        }
+
+        .card-pessoa:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-h);
+        }
+
+        .card-pessoa.mm,
+        .card-pessoa.js {
+            border-top-color: var(--amarelo);
+        }
+
+        .cp-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: .9rem;
+        }
+
+        .cp-nome {
+            font-size: .92rem;
+            font-weight: 700;
+            color: var(--preto);
+        }
+
+        .cp-cargo {
+            font-size: .66rem;
+            color: var(--cinza-t);
+            font-family: 'DM Mono', monospace;
+        }
+
+        .obj-text-p {
+            font-size: .78rem;
+            font-weight: 600;
+            color: var(--preto);
+            line-height: 1.4;
+            margin-bottom: .9rem;
+            padding: 8px 10px;
+            background: var(--cinza-e);
+            border-radius: 8px;
+            border-left: 3px solid var(--amarelo);
+        }
+
+        .kr-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .kr-item {
+            display: flex;
+            gap: 9px;
+            align-items: flex-start;
+            padding: 7px 10px;
+            border-radius: 7px;
+            font-size: .76rem;
+            line-height: 1.4;
+        }
+
+        .kr-item.comp {
+            background: var(--amarelo-l);
+            border: 1px solid rgba(245, 196, 0, .3);
+        }
+
+        .kr-item.amb {
+            background: var(--cinza-e);
+            border: 1px solid var(--cinza-m);
+        }
+
+        .kr-num {
+            font-family: 'DM Mono', monospace;
+            font-size: .62rem;
+            font-weight: 600;
+            min-width: 26px;
+            padding-top: 1px;
+        }
+
+        .kr-item.comp .kr-num {
+            color: #8A6E00;
+        }
+
+        .kr-item.amb .kr-num {
+            color: var(--cinza-t);
+        }
+
+        .kr-texto {
+            flex: 1;
+            color: var(--preto);
+        }
+
+        .kr-badge {
+            font-size: .56rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 10px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            align-self: flex-start;
+            margin-top: 1px;
+            font-family: 'DM Mono', monospace;
+        }
+
+        .badge-c {
+            background: var(--amarelo);
+            color: var(--preto);
+        }
+
+        .badge-a {
+            background: var(--preto);
+            color: var(--amarelo);
+        }
+
+        /* ═══ FINANCEIRO ═══ */
+        .macro-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            max-width: 860px;
+            margin: 0 auto 2rem;
+        }
+
+        .macro-card {
+            background: var(--preto);
+            border-radius: 12px;
+            padding: 1.2rem 1.4rem;
+            text-align: center;
+            border-bottom: 3px solid var(--amarelo);
+            box-shadow: var(--shadow);
+        }
+
+        .macro-valor {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--amarelo);
+            letter-spacing: -1px;
+        }
+
+        .macro-label {
+            font-size: .68rem;
+            color: var(--cinza-t);
+            font-family: 'DM Mono', monospace;
+            margin-top: 4px;
+        }
+
+        /* FASES */
+        .fases-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            max-width: 1100px;
+            margin: 0 auto 2rem;
+        }
+
+        .fase-card {
+            background: var(--branco);
+            border-radius: 12px;
+            padding: 1.1rem 1.2rem;
+            box-shadow: var(--shadow);
+            border-top: 3px solid var(--cinza-m);
+        }
+
+        .fase-card.f1 {
+            border-top-color: #60A5FA;
+        }
+
+        .fase-card.f2 {
+            border-top-color: var(--amarelo);
+        }
+
+        .fase-card.f3 {
+            border-top-color: var(--verde);
+        }
+
+        .fase-titulo {
+            font-size: .8rem;
+            font-weight: 700;
+            color: var(--preto);
+            margin-bottom: 4px;
+        }
+
+        .fase-periodo {
+            font-size: .65rem;
+            font-family: 'DM Mono', monospace;
+            color: var(--cinza-t);
+            margin-bottom: 10px;
+        }
+
+        .fase-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 0;
+            border-bottom: 1px solid var(--cinza-e);
+            font-size: .73rem;
+        }
+
+        .fase-item:last-child {
+            border-bottom: none;
+        }
+
+        .fase-item-label {
+            color: var(--cinza-t);
+        }
+
+        .fase-item-valor {
+            font-weight: 700;
+            color: var(--preto);
+            font-family: 'DM Mono', monospace;
+            font-size: .7rem;
+        }
+
+        .fase-item-valor.verde {
+            color: var(--verde);
+        }
+
+        .fase-item-valor.amarelo {
+            color: #B8860B;
+        }
+
+        /* TABELA RESUMO */
+        .tabela-wrap {
+            max-width: 1100px;
+            margin: 0 auto 2rem;
+            overflow-x: auto;
+        }
+
+        .tabela-titulo {
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--cinza-t);
+            font-family: 'DM Mono', monospace;
+            margin-bottom: .8rem;
+            text-transform: uppercase;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--branco);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        thead tr {
+            background: var(--preto);
+        }
+
+        thead th {
+            padding: 10px 12px;
+            font-size: .7rem;
+            font-weight: 700;
+            color: var(--branco);
+            text-align: center;
+            font-family: 'DM Mono', monospace;
+            white-space: nowrap;
+        }
+
+        thead th:first-child {
+            text-align: left;
+            padding-left: 16px;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #EEE;
+        }
+
+        tbody tr:hover {
+            background: #FAFAFA;
+        }
+
+        tbody tr.fase-arranque td {
+            background: rgba(96, 165, 250, .06);
+        }
+
+        tbody tr.fase-escala td {
+            background: rgba(245, 196, 0, .06);
+        }
+
+        tbody tr.total-row td {
+            background: var(--amarelo) !important;
+            font-weight: 700;
+        }
+
+        td {
+            padding: 9px 12px;
+            font-size: .75rem;
+            text-align: center;
+            font-family: 'DM Mono', monospace;
+            color: var(--preto);
+            white-space: nowrap;
+        }
+
+        td:first-child {
+            text-align: left;
+            padding-left: 16px;
+            font-family: 'Syne', sans-serif;
+            font-size: .75rem;
+        }
+
+        .fase-tag {
+            display: inline-block;
+            font-size: .58rem;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 10px;
+            font-family: 'DM Mono', monospace;
+        }
+
+        .ft-arranque {
+            background: rgba(96, 165, 250, .15);
+            color: #2563EB;
+        }
+
+        .ft-escala {
+            background: var(--amarelo-l);
+            color: #8A6E00;
+        }
+
+        .ft-renov {
+            background: rgba(34, 197, 94, .12);
+            color: #16A34A;
+        }
+
+        /* ═══ CARDS MÊS A MÊS ═══ */
+        .meses-titulo {
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--cinza-t);
+            font-family: 'DM Mono', monospace;
+            margin: 2rem 0 1rem;
+            text-align: left;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+            text-transform: uppercase;
+        }
+
+        .meses-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            max-width: 1100px;
+            margin: 0 auto 2rem;
+        }
+
+        .mes-card {
+            background: var(--branco);
+            border-radius: 12px;
+            padding: 1.1rem 1.2rem;
+            box-shadow: var(--shadow);
+            transition: all .2s;
+            display: flex;
+            flex-direction: column;
+            gap: .8rem;
+        }
+
+        .mes-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-h);
+        }
+
+        .mes-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mes-numero {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--preto);
+            letter-spacing: -.5px;
+        }
+
+        .mes-fase-tag {
+            font-size: .6rem;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: 20px;
+            font-family: 'DM Mono', monospace;
+        }
+
+        .mes-modelo {
+            font-size: .62rem;
+            color: var(--cinza-t);
+            font-family: 'DM Mono', monospace;
+            background: var(--cinza-e);
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .mes-clientes {
+            width: 100%;
+            font-size: .68rem;
+            color: var(--cinza-t);
+            font-family: 'DM Mono', monospace;
+            margin-top: 2px;
+        }
+
+        .mes-body {
+            display: flex;
+            flex-direction: column;
+            gap: .7rem;
+        }
+
+        .mes-bloco {
+            background: var(--cinza-e);
+            border-radius: 8px;
+            padding: .7rem .9rem;
+        }
+
+        .mes-bloco-titulo {
+            font-size: .6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--cinza-t);
+            font-family: 'DM Mono', monospace;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .mes-linha {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 3px 0;
+            font-size: .7rem;
+            gap: 8px;
+        }
+
+        .mes-linha-label {
+            color: var(--cinza-t);
+            flex: 1;
+            line-height: 1.3;
+        }
+
+        .mes-linha-val {
+            font-family: 'DM Mono', monospace;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .mes-linha-val.positivo {
+            color: #15803D;
+        }
+
+        .mes-linha-val.negativo {
+            color: var(--vermelho);
+        }
+
+        .mes-linha-val.bold {
+            font-weight: 700;
+        }
+
+        .mes-linha.subtotal {
+            border-top: 1px solid var(--cinza-m);
+            margin-top: 4px;
+            padding-top: 5px;
+        }
+
+        .mes-resultado {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .mes-res-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 9px;
+            border-radius: 6px;
+            font-size: .72rem;
+            background: var(--cinza-e);
+        }
+
+        .mes-res-item.destaque {
+            background: var(--amarelo-l);
+            border: 1px solid rgba(245, 196, 0, .4);
+        }
+
+        .mes-res-item.caixa {
+            background: var(--preto);
+        }
+
+        .mes-res-item.caixa span {
+            color: var(--cinza-m);
+        }
+
+        .mes-res-item.caixa .bold {
+            color: var(--amarelo);
+        }
+
+        .mes-res-item.jose {
+            background: var(--cinza-e);
+            border: 1px solid var(--cinza-m);
+        }
+
+        .bold {
+            font-weight: 700;
+            font-family: 'DM Mono', monospace;
+        }
+
+        .positivo {
+            color: #15803D;
+        }
+
+        .negativo {
+            color: var(--vermelho);
+        }
+
+        .mes-nota {
+            font-size: .68rem;
+            color: var(--cinza-t);
+            font-style: italic;
+            border-top: 1px dashed var(--cinza-m);
+            padding-top: .5rem;
+            line-height: 1.4;
+        }
+
+        /* COMPARATIVO */
+        .comp-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            max-width: 1100px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .comp-card {
+            background: var(--branco);
+            border-radius: 12px;
+            padding: 1.2rem 1.3rem;
+            box-shadow: var(--shadow);
+            border-top: 3px solid var(--cinza-m);
+        }
+
+        .comp-card.conservador {
+            border-top-color: var(--amarelo);
+        }
+
+        .comp-card.agressivo {
+            border-top-color: var(--verde);
+            background: #F0FDF4;
+        }
+
+        .comp-nome {
+            font-size: .78rem;
+            font-weight: 700;
+            color: var(--preto);
+            margin-bottom: 2px;
+        }
+
+        .comp-sub {
+            font-size: .62rem;
+            font-family: 'DM Mono', monospace;
+            color: var(--cinza-t);
+            margin-bottom: 10px;
+        }
+
+        .comp-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid var(--cinza-e);
+            font-size: .72rem;
+        }
+
+        .comp-row:last-child {
+            border-bottom: none;
+        }
+
+        .comp-label {
+            color: var(--cinza-t);
+        }
+
+        .comp-val {
+            font-weight: 700;
+            font-family: 'DM Mono', monospace;
+            color: var(--preto);
+        }
+
+        .comp-val.dest {
+            color: var(--verde);
+        }
+
+        .comp-meta {
+            margin-top: 10px;
+            text-align: center;
+            font-size: .7rem;
+            font-weight: 700;
+            padding: 6px;
+            border-radius: 6px;
+        }
+
+        .meta-ok {
+            background: rgba(34, 197, 94, .12);
+            color: #15803D;
+        }
+
+        .meta-nao {
+            background: var(--cinza-e);
+            color: var(--cinza-t);
+        }
+
+        .meta-base {
+            background: var(--amarelo-l);
+            color: #8A6E00;
+        }
+
+        /* PREMISSAS */
+        .prem-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: .6rem;
+            max-width: 860px;
+            margin: 0 auto 2rem;
+        }
+
+        .prem-item {
+            background: var(--branco);
+            border-radius: 8px;
+            padding: .7rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            font-size: .75rem;
+        }
+
+        .prem-label {
+            color: var(--cinza-t);
+        }
+
+        .prem-val {
+            font-weight: 700;
+            font-family: 'DM Mono', monospace;
+            color: var(--preto);
+        }
+
+        /* EQUIPE */
+        .equipe-wrap {
+            max-width: 860px;
+            margin: 0 auto 2rem;
+        }
+
+        .equipe-row {
+            display: flex;
+            align-items: stretch;
+            gap: 0;
+            margin-bottom: 4px;
+        }
+
+        .eq-periodo {
+            min-width: 90px;
+            background: var(--preto);
+            color: var(--amarelo);
+            font-size: .65rem;
+            font-weight: 700;
+            font-family: 'DM Mono', monospace;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px 0 0 8px;
+            padding: 8px;
+        }
+
+        .eq-corpo {
+            flex: 1;
+            background: var(--branco);
+            padding: 8px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: .74rem;
+            border-radius: 0 8px 8px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .eq-comp {
+            color: var(--preto);
+            flex: 1;
+        }
+
+        .eq-folha {
+            font-family: 'DM Mono', monospace;
+            font-size: .7rem;
+            font-weight: 700;
+            color: var(--cinza-t);
+            min-width: 90px;
+            text-align: right;
+        }
+
+        .eq-jose {
+            font-family: 'DM Mono', monospace;
+            font-size: .7rem;
+            font-weight: 700;
+            color: var(--amarelo);
+            background: var(--preto);
+            padding: 4px 10px;
+            border-radius: 20px;
+            min-width: 80px;
+            text-align: center;
+            margin-left: 10px;
+        }
+
+        .equipe-row.ultimo .eq-jose {
+            color: var(--preto);
+            background: var(--amarelo);
+        }
+
+        /* FOOTER */
+        .footer-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--preto);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            height: 34px;
+            font-family: 'DM Mono', monospace;
+            font-size: .63rem;
+            color: var(--cinza-t);
+            border-top: 2px solid var(--amarelo);
+            z-index: 100;
+        }
+
+        .footer-bar span {
+            color: var(--amarelo);
+            font-weight: 600;
+        }
+
+        @media print {
+
+            .topbar,
+            .footer-bar {
+                display: none;
+            }
+
+            .section {
+                padding: 1rem;
+            }
+
+            body {
+                background: white;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <div class="topbar-logo">alpha <span>assessoria</span></div>
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="trocarAba('okrs',this)">01 · OKRs (3 meses)</button>
+            <button class="nav-tab" onclick="trocarAba('financeiro',this)">02 · Planejamento 12M</button>
+        </div>
+        <div class="topbar-badge">TCC · FRANQUIA MM</div>
+    </div>
+
+    <!-- ═══════════════════════════════
+     ABA 1 — OKRs
+═══════════════════════════════ -->
+    <div id="okrs" class="section active">
+        <div class="board-title">
+            <h1>OKRs em Cascata — <em>Franquia MM</em></h1>
+            <p>Marcos · José · Cauã · Abner &nbsp;|&nbsp; Período: 3 meses · Alinhamento: KR3 do CEO Athos Vilarins</p>
+        </div>
+
+        <p class="secao-label">▲ matriz — referência</p>
+        <div class="card-ceo">
+            <div class="card-ceo-header">
+                <div class="avatar av-ceo">AV</div>
+                <div>
+                    <div class="ceo-nome">Athos Vilarins</div>
+                    <div class="ceo-cargo">CEO · Alpha Assessoria (Matriz) · 47 franquias</div>
+                </div>
+            </div>
+            <div class="obj-label">Objective</div>
+            <div class="obj-text-ceo">FATURAR <em>R$ 4M</em> NO PERÍODO</div>
+            <div class="krs-ceo">
+                <div class="kr-pill">KR1 · 441 novos clientes a R$6.500 TKT</div>
+                <div class="kr-pill">KR2 · R$650.000 na base ativa</div>
+                <div class="kr-pill destaque">KR3 · R$1.250.000 em Franchising ← nossa origem</div>
+                <div class="kr-pill">KR4 · 10 clientes internacionais MRR</div>
+                <div class="kr-pill">KR5 · 60% OKRs verdes</div>
+            </div>
+        </div>
+
+        <div class="connector">
+            <div class="connector-inner">
+                <div class="c-line"></div>
+                <div class="c-arrow">▼</div>
+                <div class="c-tag">KR3 vira nosso Objective</div>
+            </div>
+        </div>
+
+        <div class="nota-box">
+            ⚠ <strong>Ajustes para coerência com o forecast:</strong>
+            KR1 de Marcos corrigido para R$39.000 (10 clientes × R$1.300 × 3 meses — Fase 1 real).
+            Renovações ajustadas de 6 para 4 (40% dos 10 clientes do mês 1, conforme mês 4 do financeiro).
+            OKR do Abner expandido para cobrir design dos clientes ativos + materiais da franquia.
+        </div>
+
+        <div class="hier-wrap">
+            <div class="hier-badge">HIERARQUIA:
+                <span class="ativo">Marcos (MM)</span> ›
+                <span class="ativo">José (JS)</span> ›
+                <span>Cauã (CÃ)</span> · <span>Abner (AB)</span>
+            </div>
+        </div>
+
+        <div class="legenda">
+            <div class="leg-item">
+                <div class="leg-dot dot-c"></div> Compromissada
+            </div>
+            <div class="leg-item">
+                <div class="leg-dot dot-a"></div> Ambiciosa
+            </div>
+        </div>
+
+        <p class="secao-label">▼ proprietário & gestão</p>
+        <div class="grade-2">
+            <div class="card-pessoa mm">
+                <div class="cp-header">
+                    <div class="avatar av-mm">MM</div>
+                    <div>
+                        <div class="cp-nome">Marcos</div>
+                        <div class="cp-cargo">Proprietário · Franqueado</div>
+                    </div>
+                </div>
+                <div class="obj-label">Objective</div>
+                <div class="obj-text-p">Estruturar a operação da franquia MM e gerar R$39.000 nos primeiros 3 meses via
+                    franquia, preparando a base para a escala com leads próprios.</div>
+                <div class="obj-label">Key Results</div>
+                <div class="kr-list">
+                    <div class="kr-item comp">
+                        <div class="kr-num">KR1</div>
+                        <div class="kr-texto">R$39.000 em receita nos 3 primeiros meses — 10 clientes/mês via franquia a
+                            R$1.300</div>
+                        <div class="kr-badge badge-c">●C</div>
+                    </div>
+                    <div class="kr-item comp">
+                        <div class="kr-num">KR2</div>
+                        <div class="kr-texto">3 vendas fechadas no primeiro mês (base para escalar renovações)</div>
+                        <div class="kr-badge badge-c">●C</div>
+                    </div>
+                    <div class="kr-item comp">
+                        <div class="kr-num">KR3</div>
+                        <div class="kr-texto">16 clientes ativos com 4 renovações confirmadas até o mês 4 (40% dos 10 do
+                            mês 1)</div>
+                        <div class="kr-badge badge-c">●C</div>
+                    </div>
+                    <div class="kr-item amb">
+                        <div class="kr-num">KR4</div>
+                        <div class="kr-texto">5 vendas operacionais via indicações e produtos complementares</div>
+                        <div class="kr-badge badge-a">◆A</div>
+                    </div>
+                    <div class="kr-item amb">
+                        <div class="kr-num">KR5</div>
+                        <div class="kr-texto">10 reuniões com leads prospectados na fase de transição (meses 5–6)</div>
+                        <div class="kr-badge badge-a">◆A</div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-pessoa js">
+                <div class="cp-header">
+                    <div class="avatar av-js">JS</div>
+                    <div>
+                        <div class="cp-nome">José</div>
+                        <div class="cp-cargo">2º na hierarquia · Gestor Operacional</div>
+                    </div>
+                </div>
+                <div class="obj-label">Objective</div>
+                <div class="obj-text-p">Garantir excelência operacional, satisfação dos clientes e crescimento das
+                    renovações nos primeiros 3 meses de operação.</div>
+                <div class="obj-label">Key Results</div>
+                <div class="kr-list">
+                    <div class="kr-item comp">
+                        <div class="kr-num">KR1</div>
+                        <div class="kr-texto">4 renovações confirmadas no mês 4 — 40% dos 10 clientes do mês 1</div>
+                        <div class="kr-badge badge-c">●C</div>
+                    </div>
+                    <div class="kr-item amb">
+                        <div class="kr-num">KR2</div>
+                        <div class="kr-texto">5 vendas operacionais fechadas ao longo da operação</div>
+                        <div class="kr-badge badge-a">◆A</div>
+                    </div>
+                    <div class="kr-item comp">
+                        <div class="kr-num">KR3</div>
+                        <div class="kr-texto">Mínimo 50% de NPS positivo dos clientes ativos em cada mês</div>
+                        <div class="kr-badge badge-c">●C</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="connector">
+            <div class="connector-inner">
+                <div class="c-line"></div>
+                <div class="c-arrow">▼</div>
+                <div class="c-tag">OKRs da Equipe</div>
+            </div>
+        </div>
+
+        <p class="secao-label">▼ equipe operacional</p>
+        <div class="grade-2">
+            <div class="card-pessoa ca">
+                <div class="cp-header">
+                    <div class="avatar av-ca">CÃ</div>
+                    <div>
+                        <div class="cp-nome">Cauã</div>
+                        <div class="cp-cargo">SDR · Prospecção & Conteúdo</div>
+                    </div>
+                </div>
+                <div class="obj-label">Objective</div>
+                <div class="obj-text-p">Gerar demanda qualificada por prospecção ativa e conteúdo no Instagram,
+                    alimentando o pipeline da franquia nos primeiros 3 meses.</div>
+                <div class="obj-label">Key Results</div>
+                <div class="kr-list">
+                    <div class="kr-item amb">
+                        <div class="kr-num">KR1</div>
+                        <div class="kr-texto">10 reuniões agendadas com leads prospectados ativamente</div>
+                        <div class="kr-badge badge-a">◆A</div>
+                    </div>
+                    <div class="kr-item comp">
+                        <div class="kr-num">KR2</div>
+                        <div class="kr-texto">90 dias consecutivos de conteúdo no Instagram, gerando mínimo 5 leads
+                            qualificados</div>
+                        <div class="kr-badge badge-c">●C</div>
+                    </div>
+                    <div class="kr-item comp">
+                        <div class="kr-num">KR3</div>
+                        <div class="kr-texto">3 vendas fechadas a partir de 10 leads comprados (conversão mínima 30%)
+                        </div>
+                        <div class="kr-badge badge-c">●C</div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-pessoa ab">
+                <div class="cp-header">
+                    <div class="avatar av-ab">AB</div>
+                    <div>
+                        <div class="cp-nome">Abner</div>
+                        <div class="cp-cargo">Design · Franquia + Clientes</div>
+                    </div>
+                </div>
+                <div class="obj-label">Objective</div>
+                <div class="obj-text-p">Entregar design de alto padrão para os clientes ativos da franquia e para a
+                    operação interna da MM, sendo diferencial de retenção e imagem.</div>
+                <div class="obj-label">Key Results</div>
+                <div class="kr-list">
+                    <div class="kr-item comp">
+                        <div class="kr-num">KR1</div>
+                        <div class="kr-texto">Entregar artes para 100% dos clientes ativos que demandarem design, dentro
+                            do SLA de 48h por solicitação</div>
+                        <div class="kr-badge badge-c">●C</div>
+                    </div>
+                    <div class="kr-item comp">
+                        <div class="kr-num">KR2</div>
+                        <div class="kr-texto">Produzir 90 dias de conteúdo visual para o Instagram da franquia, alinhado
+                            ao calendário do Cauã</div>
+                        <div class="kr-badge badge-c">●C</div>
+                    </div>
+                    <div class="kr-item comp">
+                        <div class="kr-num">KR3</div>
+                        <div class="kr-texto">Criar 3 materiais institucionais: apresentação comercial, proposta de
+                            serviço e kit de onboarding do cliente</div>
+                        <div class="kr-badge badge-c">●C</div>
+                    </div>
+                    <div class="kr-item amb">
+                        <div class="kr-num">KR4</div>
+                        <div class="kr-texto">Atingir avaliação média ≥ 4,5/5 nos feedbacks de design dos clientes ao
+                            longo do período</div>
+                        <div class="kr-badge badge-a">◆A</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+     ABA 2 — FINANCEIRO
+═══════════════════════════════ -->
+    <div id="financeiro" class="section">
+        <div class="board-title">
+            <h1>Planejamento Financeiro — <em>12 Meses</em></h1>
+            <p>Franquia MM · Cenário Conservador + Agressivo · Premissas únicas e definitivas</p>
+        </div>
+
+        <!-- MACRO -->
+        <div class="macro-grid">
+            <div class="macro-card">
+                <div class="macro-valor">R$ 781.820</div>
+                <div class="macro-label">Receita Bruta · Conservador</div>
+            </div>
+            <div class="macro-card">
+                <div class="macro-valor">R$ 104.150</div>
+                <div class="macro-label">Pró-labore Acumulado · Marcos</div>
+            </div>
+            <div class="macro-card">
+                <div class="macro-valor">R$ 319.275</div>
+                <div class="macro-label">Caixa Acumulado Final</div>
+            </div>
+        </div>
+
+        <!-- PREMISSAS -->
+        <p class="secao-label">premissas únicas</p>
+        <div class="prem-grid">
+            <div class="prem-item"><span class="prem-label">Contrato por cliente</span><span class="prem-val">R$ 6.500 /
+                    3 meses</span></div>
+            <div class="prem-item"><span class="prem-label">Via franquia (20%)</span><span class="prem-val">R$ 1.300 /
+                    cliente</span></div>
+            <div class="prem-item"><span class="prem-label">Via lead próprio (74%)</span><span class="prem-val">R$ 4.810
+                    / cliente</span></div>
+            <div class="prem-item"><span class="prem-label">Renovação (40% / 30% desc.)</span><span class="prem-val">R$
+                    4.550 / cliente</span></div>
+            <div class="prem-item"><span class="prem-label">Custo do lead (Growth Hub)</span><span class="prem-val">R$
+                    266 · conv. 10%</span></div>
+            <div class="prem-item"><span class="prem-label">Tempo médio de cliente</span><span class="prem-val">~7
+                    meses</span></div>
+            <div class="prem-item"><span class="prem-label">Pró-labore Marcos</span><span class="prem-val">25% da margem
+                    líq.</span></div>
+            <div class="prem-item"><span class="prem-label">Salário José (escalonado)</span><span
+                    class="prem-val">R$2.1k → R$10k</span></div>
+        </div>
+
+        <!-- FASES -->
+        <p class="secao-label">as 3 fases</p>
+        <div class="fases-grid">
+            <div class="fase-card f1">
+                <div class="fase-titulo">⚡ Fase 1 — Arranque</div>
+                <div class="fase-periodo">Meses 1–4 · Via franquia · Sem caixa p/ leads</div>
+                <div class="fase-item"><span class="fase-item-label">Clientes/mês</span><span
+                        class="fase-item-valor">10</span></div>
+                <div class="fase-item"><span class="fase-item-label">Valor por cliente</span><span
+                        class="fase-item-valor">R$ 1.300</span></div>
+                <div class="fase-item"><span class="fase-item-label">Receita bruta total</span><span
+                        class="fase-item-valor amarelo">R$ 70.200</span></div>
+                <div class="fase-item"><span class="fase-item-label">Caixa ao final</span><span
+                        class="fase-item-valor verde">R$ 33.150</span></div>
+                <div class="fase-item"><span class="fase-item-label">Pró-labore acum.</span><span
+                        class="fase-item-valor">R$ 8.775</span></div>
+            </div>
+            <div class="fase-card f2">
+                <div class="fase-titulo">📈 Fase 2 — Escala Conservadora</div>
+                <div class="fase-periodo">Meses 5–12 · Leads próprios · José cresce até R$10k</div>
+                <div class="fase-item"><span class="fase-item-label">Clientes/mês</span><span
+                        class="fase-item-valor">~14 (lead + você)</span></div>
+                <div class="fase-item"><span class="fase-item-label">Valor por cliente novo</span><span
+                        class="fase-item-valor">R$ 4.810</span></div>
+                <div class="fase-item"><span class="fase-item-valor amarelo">+270% vs Fase 1</span></div>
+                <div class="fase-item"><span class="fase-item-label">Receita bruta 12m</span><span
+                        class="fase-item-valor verde">R$ 781.820</span></div>
+                <div class="fase-item"><span class="fase-item-label">Caixa final</span><span
+                        class="fase-item-valor verde">R$ 319.275</span></div>
+            </div>
+            <div class="fase-card f3">
+                <div class="fase-titulo">🚀 Fase 3 — Agressivo</div>
+                <div class="fase-periodo">Meses 5–12 · 2 SDRs · 29 clientes/mês</div>
+                <div class="fase-item"><span class="fase-item-label">Clientes/mês</span><span
+                        class="fase-item-valor">~29 (SDRs + leads)</span></div>
+                <div class="fase-item"><span class="fase-item-label">Investimento SDRs</span><span
+                        class="fase-item-valor">R$ 8.000/mês</span></div>
+                <div class="fase-item"><span class="fase-item-label">Receita bruta 12m</span><span
+                        class="fase-item-valor verde">R$ 1.463.150</span></div>
+                <div class="fase-item"><span class="fase-item-label">Caixa final</span><span
+                        class="fase-item-valor verde">R$ 800.872</span></div>
+                <div class="fase-item"><span class="fase-item-label">Meta R$1M</span><span
+                        class="fase-item-valor verde">SUPERADA +46%</span></div>
+            </div>
+        </div>
+
+        <!-- TABELA RESUMO -->
+        <div class="tabela-wrap">
+            <div class="tabela-titulo">▼ visão geral — 12 meses conservador</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mês</th>
+                        <th>Clientes</th>
+                        <th>Receita Bruta</th>
+                        <th>Margem Líq.</th>
+                        <th>Pró-labore</th>
+                        <th>Caixa Acum.</th>
+                        <th>José</th>
+                        <th>Modelo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="fase-arranque">
+                        <td>Mês 1</td>
+                        <td>10</td>
+                        <td>R$ 13.000</td>
+                        <td>R$ 6.500</td>
+                        <td>R$ 1.625</td>
+                        <td>R$ 4.875</td>
+                        <td>R$ 2.100</td>
+                        <td><span class="fase-tag ft-arranque">Franquia</span></td>
+                    </tr>
+                    <tr class="fase-arranque">
+                        <td>Mês 2</td>
+                        <td>20</td>
+                        <td>R$ 13.000</td>
+                        <td>R$ 6.500</td>
+                        <td>R$ 1.625</td>
+                        <td>R$ 9.750</td>
+                        <td>R$ 2.100</td>
+                        <td><span class="fase-tag ft-arranque">Franquia</span></td>
+                    </tr>
+                    <tr class="fase-arranque">
+                        <td>Mês 3</td>
+                        <td>30</td>
+                        <td>R$ 13.000</td>
+                        <td>R$ 6.500</td>
+                        <td>R$ 1.625</td>
+                        <td>R$ 14.625</td>
+                        <td>R$ 2.100</td>
+                        <td><span class="fase-tag ft-arranque">Franquia</span></td>
+                    </tr>
+                    <tr class="fase-arranque">
+                        <td>Mês 4</td>
+                        <td>40</td>
+                        <td>R$ 31.200</td>
+                        <td>R$ 24.700</td>
+                        <td>R$ 6.175</td>
+                        <td>R$ 33.150</td>
+                        <td>R$ 2.100</td>
+                        <td><span class="fase-tag ft-renov">Franquia + Renov.</span></td>
+                    </tr>
+                    <tr class="fase-escala">
+                        <td>Mês 5</td>
+                        <td>54</td>
+                        <td>R$ 85.540</td>
+                        <td>R$ 59.400</td>
+                        <td>R$ 14.850</td>
+                        <td>R$ 77.700</td>
+                        <td>R$ 3.500</td>
+                        <td><span class="fase-tag ft-escala">Lead</span></td>
+                    </tr>
+                    <tr class="fase-escala">
+                        <td>Mês 6</td>
+                        <td>68</td>
+                        <td>R$ 85.540</td>
+                        <td>R$ 55.400</td>
+                        <td>R$ 13.850</td>
+                        <td>R$ 119.250</td>
+                        <td>R$ 3.500</td>
+                        <td><span class="fase-tag ft-escala">Lead</span></td>
+                    </tr>
+                    <tr class="fase-escala">
+                        <td>Mês 7</td>
+                        <td>82</td>
+                        <td>R$ 90.090</td>
+                        <td>R$ 54.050</td>
+                        <td>R$ 13.512</td>
+                        <td>R$ 159.788</td>
+                        <td>R$ 5.000</td>
+                        <td><span class="fase-tag ft-renov">Lead + Renov.</span></td>
+                    </tr>
+                    <tr class="fase-escala">
+                        <td>Mês 8</td>
+                        <td>92</td>
+                        <td>R$ 90.090</td>
+                        <td>R$ 48.850</td>
+                        <td>R$ 12.212</td>
+                        <td>R$ 196.425</td>
+                        <td>R$ 5.000</td>
+                        <td><span class="fase-tag ft-renov">Lead + Renov.</span></td>
+                    </tr>
+                    <tr class="fase-escala">
+                        <td>Mês 9</td>
+                        <td>98</td>
+                        <td>R$ 90.090</td>
+                        <td>R$ 42.450</td>
+                        <td>R$ 10.612</td>
+                        <td>R$ 228.262</td>
+                        <td>R$ 7.000</td>
+                        <td><span class="fase-tag ft-renov">Lead + Renov.</span></td>
+                    </tr>
+                    <tr class="fase-escala">
+                        <td>Mês 10</td>
+                        <td>104</td>
+                        <td>R$ 90.090</td>
+                        <td>R$ 42.450</td>
+                        <td>R$ 10.612</td>
+                        <td>R$ 260.100</td>
+                        <td>R$ 7.000</td>
+                        <td><span class="fase-tag ft-renov">Lead + Renov.</span></td>
+                    </tr>
+                    <tr class="fase-escala">
+                        <td>Mês 11</td>
+                        <td>108</td>
+                        <td>R$ 90.090</td>
+                        <td>R$ 39.450</td>
+                        <td>R$ 9.862</td>
+                        <td>R$ 289.688</td>
+                        <td>R$ 10.000</td>
+                        <td><span class="fase-tag ft-renov">Lead + Renov.</span></td>
+                    </tr>
+                    <tr class="fase-escala">
+                        <td>Mês 12</td>
+                        <td>112</td>
+                        <td>R$ 90.090</td>
+                        <td>R$ 39.450</td>
+                        <td>R$ 9.862</td>
+                        <td>R$ 319.275</td>
+                        <td>R$ 10.000</td>
+                        <td><span class="fase-tag ft-renov">Lead + Renov.</span></td>
+                    </tr>
+                    <tr class="total-row">
+                        <td><strong>TOTAL</strong></td>
+                        <td>—</td>
+                        <td><strong>R$ 781.820</strong></td>
+                        <td><strong>R$ 425.750</strong></td>
+                        <td><strong>R$ 104.150</strong></td>
+                        <td><strong>R$ 319.275</strong></td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- MÊS A MÊS -->
+        <div class="meses-titulo">▼ detalhamento mês a mês — receitas, despesas e resultados</div>
+        <div class="meses-grid">
+
+            <div class="mes-card" style="border-top:4px solid #60A5FA; background:rgba(96,165,250,0.08);">
+                <div class="mes-header">
+                    <div class="mes-numero">MÊS 1</div>
+                    <div class="mes-fase-tag" style="background:#60A5FA;color:#fff">⚡ Arranque</div>
+                    <div class="mes-modelo">Franquia</div>
+                    <div class="mes-clientes">👥 10 ativos &nbsp;·&nbsp; +10 novos &nbsp;</div>
+                </div>
+
+                <div class="mes-body">
+                    <div class="mes-bloco">
+                        <div class="mes-bloco-titulo">📥 RECEITAS</div>
+                        <div class="mes-linha"><span class="mes-linha-label">10 clientes × R$1.300 (via
+                                franquia)</span><span class="mes-linha-val positivo">R$ 13.000</span></div>
+                        <div class="mes-linha subtotal"><span class="mes-linha-label">Receita bruta total</span><span
+                                class="mes-linha-val positivo bold">R$ 13.000</span></div>
+                    </div>
+
+                    <div class="mes-bloco">
+                        <div class="mes-bloco-titulo">📤 DESPESAS</div>
+                        <div class="mes-linha"><span class="mes-linha-label">Folha — José R$2.100 + Cauã R$2.100 + Abner
+                                R$1.500</span><span class="mes-linha-val negativo">- R$ 5.700</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">Infra / ferramentas</span><span
+                                class="mes-linha-val negativo">- R$ 800</span></div>
+                        <div class="mes-linha subtotal"><span class="mes-linha-label">Total despesas</span><span
+                                class="mes-linha-val negativo bold">- R$ 6.500</span></div>
+                    </div>
+
+                    <div class="mes-resultado">
+                        <div class="mes-res-item destaque">
+                            <span>Margem Líquida</span>
+                            <span class="bold positivo">R$ 6.500</span>
+                        </div>
+                        <div class="mes-res-item">
+                            <span>Pró-labore Marcos (25%)</span>
+                            <span class="bold">R$ 1.625</span>
+                        </div>
+                        <div class="mes-res-item">
+                            <span>Saldo reinvestível (75%)</span>
+                            <span class="bold">R$ 4.875</span>
+                        </div>
+                        <div class="mes-res-item caixa">
+                            <span>💰 Caixa Acumulado</span>
+                            <span class="bold positivo">R$ 4.875</span>
+                        </div>
+                        <div class="mes-res-item jose">
+                            <span>Salário José</span>
+                            <span class="bold">R$ 2.100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mes-nota">💡 Foco total em entregar resultado e garantir renovações no mês 4.</div>
+            </div>
+
+
+            <div class="mes-card" style="border-top:4px solid #60A5FA; background:rgba(96,165,250,0.08);">
+                <div class="mes-header">
+                    <div class="mes-numero">MÊS 2</div>
+                    <div class="mes-fase-tag" style="background:#60A5FA;color:#fff">⚡ Arranque</div>
+                    <div class="mes-modelo">Franquia</div>
+                    <div class="mes-clientes">👥 20 ativos &nbsp;·&nbsp; +10 novos &nbsp;</div>
+                </div>
+
+                <div class="mes-body">
+                    <div class="mes-bloco">
+                        <div class="mes-bloco-titulo">📥 RECEITAS</div>
+                        <div class="mes-linha"><span class="mes-linha-label">10 clientes × R$1.300 (via
+                                franquia)</span><span class="mes-linha-val positivo">R$ 13.000</span></div>
+                        <div class="mes-linha subtotal"><span class="mes-linha-label">Receita bruta total</span><span
+                                class="mes-linha-val positivo bold">R$ 13.000</span></div>
+                    </div>
+
+                    <div class="mes-bloco">
+                        <div class="mes-bloco-titulo">📤 DESPESAS</div>
+                        <div class="mes-linha"><span class="mes-linha-label">Folha — José R$2.100 + Cauã R$2.100 + Abner
+                                R$1.500</span><span class="mes-linha-val negativo">- R$ 5.700</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">Infra / ferramentas</span><span
+                                class="mes-linha-val negativo">- R$ 800</span></div>
+                        <div class="mes-linha subtotal"><span class="mes-linha-label">Total despesas</span><span
+                                class="mes-linha-val negativo bold">- R$ 6.500</span></div>
+                    </div>
+
+                    <div class="mes-resultado">
+                        <div class="mes-res-item destaque">
+                            <span>Margem Líquida</span>
+                            <span class="bold positivo">R$ 6.500</span>
+                        </div>
+                        <div class="mes-res-item">
+                            <span>Pró-labore Marcos (25%)</span>
+                            <span class="bold">R$ 1.625</span>
+                        </div>
+                        <div class="mes-res-item">
+                            <span>Saldo reinvestível (75%)</span>
+                            <span class="bold">R$ 4.875</span>
+                        </div>
+                        <div class="mes-res-item caixa">
+                            <span>💰 Caixa Acumulado</span>
+                            <span class="bold positivo">R$ 9.750</span>
+                        </div>
+                        <div class="mes-res-item jose">
+                            <span>Salário José</span>
+                            <span class="bold">R$ 2.100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mes-nota">💡 Base ativa cresce para 20 clientes. Caixa se acumula para a Fase 2.</div>
+            </div>
+
+
+            <div class="mes-card" style="border-top:4px solid #60A5FA; background:rgba(96,165,250,0.08);">
+                <div class="mes-header">
+                    <div class="mes-numero">MÊS 3</div>
+                    <div class="mes-fase-tag" style="background:#60A5FA;color:#fff">⚡ Arranque</div>
+                    <div class="mes-modelo">Franquia</div>
+                    <div class="mes-clientes">👥 30 ativos &nbsp;·&nbsp; +10 novos &nbsp;</div>
+                </div>
+
+                <div class="mes-body">
+                    <div class="mes-bloco">
+                        <div class="mes-bloco-titulo">📥 RECEITAS</div>
+                        <div class="mes-linha"><span class="mes-linha-label">10 clientes × R$1.300 (via
+                                franquia)</span><span class="mes-linha-val positivo">R$ 13.000</span></div>
+                        <div class="mes-linha subtotal"><span class="mes-linha-label">Receita bruta total</span><span
+                                class="mes-linha-val positivo bold">R$ 13.000</span></div>
+                    </div>
+
+                    <div class="mes-bloco">
+                        <div class="mes-bloco-titulo">📤 DESPESAS</div>
+                        <div class="mes-linha"><span class="mes-linha-label">Folha — José R$2.100 + Cauã R$2.100 + Abner
+                                R$1.500</span><span class="mes-linha-val negativo">- R$ 5.700</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">Infra / ferramentas</span><span
+                                class="mes-linha-val negativo">- R$ 800</span></div>
+                        <div class="mes-linha subtotal"><span class="mes-linha-label">Total despesas</span><span
+                                class="mes-linha-val negativo bold">- R$ 6.500</span></div>
+                    </div>
+
+                    <div class="mes-resultado">
+                        <div class="mes-res-item destaque">
+                            <span>Margem Líquida</span>
+                            <span class="bold positivo">R$ 6.500</span>
+                        </div>
+                        <div class="mes-res-item">
+                            <span>Pró-labore Marcos (25%)</span>
+                            <span class="bold">R$ 1.625</span>
+                        </div>
+                        <div class="mes-res-item">
+                            <span>Saldo reinvestível (75%)</span>
+                            <span class="bold">R$ 4.875</span>
+                        </div>
+                        <div class="mes-res-item caixa">
+                            <span>💰 Caixa Acumulado</span>
+                            <span class="bold positivo">R$ 14.625</span>
+                        </div>
+                        <div class="mes-res-item jose">
+                            <span>Salário José</span>
+                            <span class="bold">R$ 2.100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mes-nota">💡 30 clientes ativos. Últimas semanas antes das primeiras renovações.</div>
+            </div>
+
+
+            <div class="mes-card" style="border-top:4px solid #60A5FA; background:rgba(96,165,250,0.08);">
+                <div class="mes-header">
+                    <div class="mes-numero">MÊS 4</div>
+                    <div class="mes-fase-tag" style="background:#60A5FA;color:#fff">⚡ Arranque</div>
+                    <div class="mes-modelo">Franquia + Renov.</div>
+                    <div class="mes-clientes">👥 40 ativos &nbsp;·&nbsp; +10 novos &nbsp;·&nbsp; 🔄 4 renov.</div>
+                </div>
+
+                <div class="mes-body">
+                    <div class="mes-bloco">
+                        <div class="mes-bloco-titulo">📥 RECEITAS</div>
+                        <div class="mes-linha"><span class="mes-linha-label">10 clientes novos × R$1.300 (via
+                                franquia)</span><span class="mes-linha-val positivo">R$ 13.000</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">4 renovações × R$4.550 (40% dos 10 do mês
+                                1)</span><span class="mes-linha-val positivo">R$ 18.200</span></div>
+                        <div class="mes-linha subtotal"><span class="mes-linha-label">Receita bruta total</span><span
+                                class="mes-linha-val positivo bold">R$ 31.200</span></div>
+                    </div>
+
+                    <div class="mes-bloco">
+                        <div class="mes-bloco-titulo">📤 DESPESAS</div>
+                        <div class="mes-linha"><span class="mes-linha-label">Folha — R$5.700</span><span
+                                class="mes-linha-val negativo">- R$ 5.700</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">Infra / ferramentas</span><span
+                                class="mes-linha-val negativo">- R$ 800</span></div>
+                        <div class="mes-linha subtotal"><span class="mes-linha-label">Total despesas</span><span
+                                class="mes-linha-val negativo bold">- R$ 6.500</span></div>
+                    </div>
+
+                    <div class="mes-resultado">
+                        <div class="mes-res-item destaque">
+                            <span>Margem Líquida</span>
+                            <span class="bold positivo">R$ 24.700</span>
+                        </div>
+                        <div class="mes-res-item">
+                            <span>Pró-labore Marcos (25%)</span>
+                            <span class="bold">R$ 6.175</span>
+                        </div>
+                        <div class="mes-res-item">
+                            <span>Saldo reinvestível (75%)</span>
+                            <span class="bold">R$ 18.525</span>
+                        </div>
+                        <div class="mes-res-item caixa">
+                            <span>💰 Caixa Acumulado</span>
+                            <span class="bold positivo">R$ 33.150</span>
+                        </div>
+                        <div class="mes-res-item jose">
+                            <span>Salário José</span>
+                            <span class="bold">R$ 2.100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mes-nota">💡 Virada! Primeiras 4 renovações valem R$4.550 cada — 3,5× mais que cliente novo.
+                </div>
+            </div>
+
+
+            <div class="mes-card" style="border-top:4px solid #F5C400; background:rgba(245,196,0,0.08);">
+                <div class="mes-header">
+                    <div class="mes-numero">MÊS 5</div>
+                    <div class="mes-fase-tag" style="background:#F5C400;color:#111">📈 Escala</div>
+                    <div class="mes-modelo">Lead</div>
+                    <div class="mes-clientes">👥 54 ativos &nbsp;·&nbsp; +14 novos &nbsp;·&nbsp; 🔄 4 renov.</div>
+                </div>
+
+                <div class="mes-body">
+                    <div class="mes-bloco">
+                        <div class="mes-bloco-titulo">📥 RECEITAS</div>
+                        <div class="mes-linha"><span class="mes-linha-label">10 clientes novos (você fecha) ×
+                                R$4.810</span><span class="mes-linha-val positivo">R$ 48.100</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">4 via leads (40 leads × R$266) ×
+                                R$4.810</span><span class="mes-linha-val positivo">R$ 19.240</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">4 renovações × R$4.550</span><span
+                                class="mes-linha-val positivo">R$ 18.200</span></div>
+                        <div class="mes-linha subtotal"><span class="mes-linha-label">Receita bruta total</span><span
+                                class="mes-linha-val positivo bold">R$ 85.540</span></div>
+                    </div>
+
+                    <div class="mes-bloco">
+                        <div class="mes-bloco-titulo">📤 DESPESAS</div>
+                        <div class="mes-linha"><span class="mes-linha-label">Folha de pagamento (2º time
+                                contratado)</span><span class="mes-linha-val negativo">- R$ 14.700</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">Infra / ferramentas</span><span
+                                class="mes-linha-val negativo">- R$ 800</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">Growth Hub — 40 leads × R$266</span><span
+                                class="mes-linha-val negativo">- R$ 10.640</span></div>
+                        <div class="mes-linha subtotal"><span class="mes-linha-label">Total despesas</span><span
+                                class="mes-linha-val negativo bold">- R$ 26.140</span></div>
+                    </div>
+
+                    <div class="mes-resultado">
+                        <div class="mes-res-item destaque">
+                            <span>Margem Líquida</span>
+                            <span class="bold positivo">R$ 59.400</span>
+                        </div>
+                        <div class="mes-res-item">
+                            <span>Pró-labore Marcos (25%)</span>
+                            <span class="bold">R$ 14.850</span>
+                        </div>
+                        <div class="mes-res-item">
+                            <span>Saldo reinvestível (75%)</span>
+                            <span class="bold">R$ 44.550</span>
+                        </div>
+                        <div class="mes-res-item caixa">
+                            <span>💰 Caixa Acumulado</span>
+                            <span class="bold positivo">R$ 77.700</span>
+                        </div>
+                        <div class="mes-res-item jose">
+                            <span>Salário José</span>
+                            <span class="bold">R$ 3.500</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mes-nota">💡 Virada decisiva: valor por cliente salta de R$1.300 para R$4.810 (+270%).</div>
+            </div>
+
+
+            <div class="mes-card" style="border-top:4px solid #F5C400; background:rgba(245,196,0,0.08);">
+                <div class="mes-header">
+                    <div class="mes-numero">MÊS 6</div>
+                    <div class="mes-fase-tag" style="background:#F5C400;color:#111">📈 Escala</div>
+                    <div class="mes-modelo">Lead</div>
+                    <div class="mes-clientes">👥 68 ativos &nbsp;·&nbsp; +14 novos &nbsp;·&nbsp; 🔄 4 renov.</div>
+                </div>
+
+                <div class="mes-body">
+                    <div class="mes-bloco">
+                        <div class="mes-bloco-titulo">📥 RECEITAS</div>
+                        <div class="mes-linha"><span class="mes-linha-label">10 clientes novos × R$4.810</span><span
+                                class="mes-linha-val positivo">R$ 48.100</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">4 via leads (40 leads × R$266) ×
+                                R$4.810</span><span class="mes-linha-val positivo">R$ 19.240</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">4 renovações × R$4.550</span><span
+                                class="mes-linha-val positivo">R$ 18.200</span></div>
+                        <div class="mes-linha subtotal"><span class="mes-linha-label">Receita bruta total</span><span
+                                class="mes-linha-val positivo bold">R$ 85.540</span></div>
+                    </div>
+
+                    <div class="mes-bloco">
+                        <div class="mes-bloco-titulo">📤 DESPESAS</div>
+                        <div class="mes-linha"><span class="mes-linha-label">Folha de pagamento + Financeiro part-time
+                                R$3.500</span><span class="mes-linha-val negativo">- R$ 18.700</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">Infra / ferramentas</span><span
+                                class="mes-linha-val negativo">- R$ 800</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">Growth Hub — 40 leads × R$266</span><span
+                                class="mes-linha-val negativo">- R$ 10.640</span></div>
+                        <div class="mes-linha subtotal"><span class="mes-linha-label">Total despesas</span><span
+                                class="mes-linha-val negativo bold">- R$ 30.140</span></div>
+                    </div>
+
+                    <div class="mes-resultado">
+                        <div class="mes-res-item destaque">
+                            <span>Margem Líquida</span>
+                            <span class="bold positivo">R$ 55.400</span>
+                        </div>
+                        <div class="mes-res-item">
+                            <span>Pró-labore Marcos (25%)</span>
+                            <span class="bold">R$ 13.850</span>
+                        </div>
+                        <div class="mes-res-item">
+                            <span>Saldo reinvestível (75%)</span>
+                            <span class="bold">R$ 41.550</span>
+                        </div>
+                        <div class="mes-res-item caixa">
+                            <span>💰 Caixa Acumulado</span>
+                            <span class="bold positivo">R$ 119.250</span>
+                        </div>
+                        <div class="mes-res-item jose">
+                            <span>Salário José</span>
+                            <span class="bold">R$ 3.500</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mes-nota">💡 + Financeiro part-time integrado à operação.</div>
+            </div>
+
+
+            <div class="mes-card" style="border-top:4px solid #F5C400; background:rgba(245,196,0,0.08);">
+                <div class="mes-header">
+                    <div class="mes-numero">MÊS 7</div>
+                    <div class="mes-fase-tag" style="background:#F5C400;color:#111">📈 Escala</div>
+                    <div class="mes-modelo">Lead + Renov.</div>
+                    <div class="mes-clientes">👥 82 ativos &nbsp;·&nbsp; +14 novos &nbsp;·&nbsp; 🔄 5 renov.</div>
+                </div>
+
+                <div class="mes-body">
+                    <div class="mes-bloco">
+                        <div class="mes-bloco-titulo">📥 RECEITAS</div>
+                        <div class="mes-linha"><span class="mes-linha-label">10 clientes novos × R$4.810</span><span
+                                class="mes-linha-val positivo">R$ 48.100</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">4 via leads (40 leads × R$266) ×
+                                R$4.810</span><span class="mes-linha-val positivo">R$ 19.240</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">5 renovações × R$4.550</span><span
+                                class="mes-linha-val positivo">R$ 22.750</span></div>
+                        <div class="mes-linha subtotal"><span class="mes-linha-label">Receita bruta total</span><span
+                                class="mes-linha-val positivo bold">R$ 90.090</span></div>
+                    </div>
+
+                    <div class="mes-bloco">
+                        <div class="mes-bloco-titulo">📤 DESPESAS</div>
+                        <div class="mes-linha"><span class="mes-linha-label">Folha de pagamento (3º time + José
+                                sobe)</span><span class="mes-linha-val negativo">- R$ 24.200</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">Infra / ferramentas</span><span
+                                class="mes-linha-val negativo">- R$ 1.200</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">Growth Hub — 40 leads × R$266</span><span
+                                class="mes-linha-val negativo">- R$ 10.640</span></div>
+                        <div class="mes-linha subtotal"><span class="mes-linha-label">Total despesas</span><span
+                                class="mes-linha-val negativo bold">- R$ 36.040</span></div>
+                    </div>
+
+                    <div class="mes-resultado">
+                        <div class="mes-res-item destaque">
+                            <span>Margem Líquida</span>
+                            <span class="bold positivo">R$ 54.050</span>
+                        </div>
+                        <div class="mes-res-item">
+                            <span>Pró-labore Marcos (25%)</span>
+                            <span class="bold">R$ 13.512</span>
+                        </div>
+                        <div class="mes-res-item">
+                            <span>Saldo reinvestível (75%)</span>
+                            <span class="bold">R$ 40.537</span>
+                        </div>
+                        <div class="mes-res-item caixa">
+                            <span>💰 Caixa Acumulado</span>
+                            <span class="bold positivo">R$ 159.788</span>
+                        </div>
+                        <div class="mes-res-item jose">
+                            <span>Salário José</span>
+                            <span class="bold">R$ 5.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mes-nota">💡 3º time contratado. Renovações crescem para 5/mês.</div>
+            </div>
+
+
+            <div class="mes-card" style="border-top:4px solid #F5C400; background:rgba(245,196,0,0.08);">
+                <div class="mes-header">
+                    <div class="mes-numero">MÊS 8</div>
+                    <div class="mes-fase-tag" style="background:#F5C400;color:#111">📈 Escala</div>
+                    <div class="mes-modelo">Lead + Renov.</div>
+                    <div class="mes-clientes">👥 92 ativos &nbsp;·&nbsp; +14 novos &nbsp;·&nbsp; 🔄 5 renov.</div>
+                </div>
+
+                <div class="mes-body">
+                    <div class="mes-bloco">
+                        <div class="mes-bloco-titulo">📥 RECEITAS</div>
+                        <div class="mes-linha"><span class="mes-linha-label">10 clientes novos × R$4.810</span><span
+                                class="mes-linha-val positivo">R$ 48.100</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">4 via leads (40 leads × R$266) ×
+                                R$4.810</span><span class="mes-linha-val positivo">R$ 19.240</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">5 renovações × R$4.550</span><span
+                                class="mes-linha-val positivo">R$ 22.750</span></div>
+                        <div class="mes-linha subtotal"><span class="mes-linha-label">Receita bruta total</span><span
+                                class="mes-linha-val positivo bold">R$ 90.090</span></div>
+                    </div>
+
+                    <div class="mes-bloco">
+                        <div class="mes-bloco-titulo">📤 DESPESAS</div>
+                        <div class="mes-linha"><span class="mes-linha-label">Folha de pagamento + Gestor de times
+                                R$4.000</span><span class="mes-linha-val negativo">- R$ 29.400</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">Infra / ferramentas</span><span
+                                class="mes-linha-val negativo">- R$ 1.200</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">Growth Hub — 40 leads × R$266</span><span
+                                class="mes-linha-val negativo">- R$ 10.640</span></div>
+                        <div class="mes-linha subtotal"><span class="mes-linha-label">Total despesas</span><span
+                                class="mes-linha-val negativo bold">- R$ 41.240</span></div>
+                    </div>
+
+                    <div class="mes-resultado">
+                        <div class="mes-res-item destaque">
+                            <span>Margem Líquida</span>
+                            <span class="bold positivo">R$ 48.850</span>
+                        </div>
+                        <div class="mes-res-item">
+                            <span>Pró-labore Marcos (25%)</span>
+                            <span class="bold">R$ 12.212</span>
+                        </div>
+                        <div class="mes-res-item">
+                            <span>Saldo reinvestível (75%)</span>
+                            <span class="bold">R$ 36.637</span>
+                        </div>
+                        <div class="mes-res-item caixa">
+                            <span>💰 Caixa Acumulado</span>
+                            <span class="bold positivo">R$ 196.425</span>
+                        </div>
+                        <div class="mes-res-item jose">
+                            <span>Salário José</span>
+                            <span class="bold">R$ 5.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mes-nota">💡 Gestor de times contratado. Operação ganha maturidade.</div>
+            </div>
+
+
+            <div class="mes-card" style="border-top:4px solid #F5C400; background:rgba(245,196,0,0.08);">
+                <div class="mes-header">
+                    <div class="mes-numero">MÊS 9</div>
+                    <div class="mes-fase-tag" style="background:#F5C400;color:#111">📈 Escala</div>
+                    <div class="mes-modelo">Lead + Renov.</div>
+                    <div class="mes-clientes">👥 98 ativos &nbsp;·&nbsp; +14 novos &nbsp;·&nbsp; 🔄 5 renov.</div>
+                </div>
+
+                <div class="mes-body">
+                    <div class="mes-bloco">
+                        <div class="mes-bloco-titulo">📥 RECEITAS</div>
+                        <div class="mes-linha"><span class="mes-linha-label">10 clientes novos × R$4.810</span><span
+                                class="mes-linha-val positivo">R$ 48.100</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">4 via leads (40 leads × R$266) ×
+                                R$4.810</span><span class="mes-linha-val positivo">R$ 19.240</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">5 renovações × R$4.550</span><span
+                                class="mes-linha-val positivo">R$ 22.750</span></div>
+                        <div class="mes-linha subtotal"><span class="mes-linha-label">Receita bruta total</span><span
+                                class="mes-linha-val positivo bold">R$ 90.090</span></div>
+                    </div>
+
+                    <div class="mes-bloco">
+                        <div class="mes-bloco-titulo">📤 DESPESAS</div>
+                        <div class="mes-linha"><span class="mes-linha-label">Folha + 2 SDRs R$6.000 (cenário
+                                agressivo)</span><span class="mes-linha-val negativo">- R$ 35.400</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">Infra / ferramentas</span><span
+                                class="mes-linha-val negativo">- R$ 1.200</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">Growth Hub — 40 leads × R$266</span><span
+                                class="mes-linha-val negativo">- R$ 10.640</span></div>
+                        <div class="mes-linha subtotal"><span class="mes-linha-label">Total despesas</span><span
+                                class="mes-linha-val negativo bold">- R$ 47.240</span></div>
+                    </div>
+
+                    <div class="mes-resultado">
+                        <div class="mes-res-item destaque">
+                            <span>Margem Líquida</span>
+                            <span class="bold positivo">R$ 42.450</span>
+                        </div>
+                        <div class="mes-res-item">
+                            <span>Pró-labore Marcos (25%)</span>
+                            <span class="bold">R$ 10.612</span>
+                        </div>
+                        <div class="mes-res-item">
+                            <span>Saldo reinvestível (75%)</span>
+                            <span class="bold">R$ 31.837</span>
+                        </div>
+                        <div class="mes-res-item caixa">
+                            <span>💰 Caixa Acumulado</span>
+                            <span class="bold positivo">R$ 228.262</span>
+                        </div>
+                        <div class="mes-res-item jose">
+                            <span>Salário José</span>
+                            <span class="bold">R$ 7.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mes-nota">💡 José sobe para R$7.000. 2 SDRs opcionais no cenário agressivo.</div>
+            </div>
+
+
+            <div class="mes-card" style="border-top:4px solid #F5C400; background:rgba(245,196,0,0.08);">
+                <div class="mes-header">
+                    <div class="mes-numero">MÊS 10</div>
+                    <div class="mes-fase-tag" style="background:#F5C400;color:#111">📈 Escala</div>
+                    <div class="mes-modelo">Lead + Renov.</div>
+                    <div class="mes-clientes">👥 104 ativos &nbsp;·&nbsp; +14 novos &nbsp;·&nbsp; 🔄 5 renov.</div>
+                </div>
+
+                <div class="mes-body">
+                    <div class="mes-bloco">
+                        <div class="mes-bloco-titulo">📥 RECEITAS</div>
+                        <div class="mes-linha"><span class="mes-linha-label">10 clientes novos × R$4.810</span><span
+                                class="mes-linha-val positivo">R$ 48.100</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">4 via leads (40 leads × R$266) ×
+                                R$4.810</span><span class="mes-linha-val positivo">R$ 19.240</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">5 renovações × R$4.550</span><span
+                                class="mes-linha-val positivo">R$ 22.750</span></div>
+                        <div class="mes-linha subtotal"><span class="mes-linha-label">Receita bruta total</span><span
+                                class="mes-linha-val positivo bold">R$ 90.090</span></div>
+                    </div>
+
+                    <div class="mes-bloco">
+                        <div class="mes-bloco-titulo">📤 DESPESAS</div>
+                        <div class="mes-linha"><span class="mes-linha-label">Folha de pagamento (estrutura
+                                estabilizada)</span><span class="mes-linha-val negativo">- R$ 35.400</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">Infra / ferramentas</span><span
+                                class="mes-linha-val negativo">- R$ 1.200</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">Growth Hub — 40 leads × R$266</span><span
+                                class="mes-linha-val negativo">- R$ 10.640</span></div>
+                        <div class="mes-linha subtotal"><span class="mes-linha-label">Total despesas</span><span
+                                class="mes-linha-val negativo bold">- R$ 47.240</span></div>
+                    </div>
+
+                    <div class="mes-resultado">
+                        <div class="mes-res-item destaque">
+                            <span>Margem Líquida</span>
+                            <span class="bold positivo">R$ 42.450</span>
+                        </div>
+                        <div class="mes-res-item">
+                            <span>Pró-labore Marcos (25%)</span>
+                            <span class="bold">R$ 10.612</span>
+                        </div>
+                        <div class="mes-res-item">
+                            <span>Saldo reinvestível (75%)</span>
+                            <span class="bold">R$ 31.837</span>
+                        </div>
+                        <div class="mes-res-item caixa">
+                            <span>💰 Caixa Acumulado</span>
+                            <span class="bold positivo">R$ 260.100</span>
+                        </div>
+                        <div class="mes-res-item jose">
+                            <span>Salário José</span>
+                            <span class="bold">R$ 7.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mes-nota">💡 Operação 100% previsível e lucrativa. Estrutura estabilizada.</div>
+            </div>
+
+
+            <div class="mes-card" style="border-top:4px solid #F5C400; background:rgba(245,196,0,0.08);">
+                <div class="mes-header">
+                    <div class="mes-numero">MÊS 11</div>
+                    <div class="mes-fase-tag" style="background:#F5C400;color:#111">📈 Escala</div>
+                    <div class="mes-modelo">Lead + Renov.</div>
+                    <div class="mes-clientes">👥 108 ativos &nbsp;·&nbsp; +14 novos &nbsp;·&nbsp; 🔄 5 renov.</div>
+                </div>
+
+                <div class="mes-body">
+                    <div class="mes-bloco">
+                        <div class="mes-bloco-titulo">📥 RECEITAS</div>
+                        <div class="mes-linha"><span class="mes-linha-label">10 clientes novos × R$4.810</span><span
+                                class="mes-linha-val positivo">R$ 48.100</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">4 via leads (40 leads × R$266) ×
+                                R$4.810</span><span class="mes-linha-val positivo">R$ 19.240</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">5 renovações × R$4.550</span><span
+                                class="mes-linha-val positivo">R$ 22.750</span></div>
+                        <div class="mes-linha subtotal"><span class="mes-linha-label">Receita bruta total</span><span
+                                class="mes-linha-val positivo bold">R$ 90.090</span></div>
+                    </div>
+
+                    <div class="mes-bloco">
+                        <div class="mes-bloco-titulo">📤 DESPESAS</div>
+                        <div class="mes-linha"><span class="mes-linha-label">Folha de pagamento (José atinge
+                                teto)</span><span class="mes-linha-val negativo">- R$ 38.400</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">Infra / ferramentas</span><span
+                                class="mes-linha-val negativo">- R$ 1.200</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">Growth Hub — 40 leads × R$266</span><span
+                                class="mes-linha-val negativo">- R$ 10.640</span></div>
+                        <div class="mes-linha subtotal"><span class="mes-linha-label">Total despesas</span><span
+                                class="mes-linha-val negativo bold">- R$ 50.240</span></div>
+                    </div>
+
+                    <div class="mes-resultado">
+                        <div class="mes-res-item destaque">
+                            <span>Margem Líquida</span>
+                            <span class="bold positivo">R$ 39.450</span>
+                        </div>
+                        <div class="mes-res-item">
+                            <span>Pró-labore Marcos (25%)</span>
+                            <span class="bold">R$ 9.862</span>
+                        </div>
+                        <div class="mes-res-item">
+                            <span>Saldo reinvestível (75%)</span>
+                            <span class="bold">R$ 29.587</span>
+                        </div>
+                        <div class="mes-res-item caixa">
+                            <span>💰 Caixa Acumulado</span>
+                            <span class="bold positivo">R$ 289.688</span>
+                        </div>
+                        <div class="mes-res-item jose">
+                            <span>Salário José</span>
+                            <span class="bold">R$ 10.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mes-nota">💡 José atinge o teto de R$10.000 — reconhecido como 2º na hierarquia.</div>
+            </div>
+
+
+            <div class="mes-card" style="border-top:4px solid #F5C400; background:rgba(245,196,0,0.08);">
+                <div class="mes-header">
+                    <div class="mes-numero">MÊS 12</div>
+                    <div class="mes-fase-tag" style="background:#F5C400;color:#111">📈 Escala</div>
+                    <div class="mes-modelo">Lead + Renov.</div>
+                    <div class="mes-clientes">👥 112 ativos &nbsp;·&nbsp; +14 novos &nbsp;·&nbsp; 🔄 5 renov.</div>
+                </div>
+
+                <div class="mes-body">
+                    <div class="mes-bloco">
+                        <div class="mes-bloco-titulo">📥 RECEITAS</div>
+                        <div class="mes-linha"><span class="mes-linha-label">10 clientes novos × R$4.810</span><span
+                                class="mes-linha-val positivo">R$ 48.100</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">4 via leads (40 leads × R$266) ×
+                                R$4.810</span><span class="mes-linha-val positivo">R$ 19.240</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">5 renovações × R$4.550</span><span
+                                class="mes-linha-val positivo">R$ 22.750</span></div>
+                        <div class="mes-linha subtotal"><span class="mes-linha-label">Receita bruta total</span><span
+                                class="mes-linha-val positivo bold">R$ 90.090</span></div>
+                    </div>
+
+                    <div class="mes-bloco">
+                        <div class="mes-bloco-titulo">📤 DESPESAS</div>
+                        <div class="mes-linha"><span class="mes-linha-label">Folha de pagamento</span><span
+                                class="mes-linha-val negativo">- R$ 38.400</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">Infra / ferramentas</span><span
+                                class="mes-linha-val negativo">- R$ 1.200</span></div>
+                        <div class="mes-linha"><span class="mes-linha-label">Growth Hub — 40 leads × R$266</span><span
+                                class="mes-linha-val negativo">- R$ 10.640</span></div>
+                        <div class="mes-linha subtotal"><span class="mes-linha-label">Total despesas</span><span
+                                class="mes-linha-val negativo bold">- R$ 50.240</span></div>
+                    </div>
+
+                    <div class="mes-resultado">
+                        <div class="mes-res-item destaque">
+                            <span>Margem Líquida</span>
+                            <span class="bold positivo">R$ 39.450</span>
+                        </div>
+                        <div class="mes-res-item">
+                            <span>Pró-labore Marcos (25%)</span>
+                            <span class="bold">R$ 9.862</span>
+                        </div>
+                        <div class="mes-res-item">
+                            <span>Saldo reinvestível (75%)</span>
+                            <span class="bold">R$ 29.587</span>
+                        </div>
+                        <div class="mes-res-item caixa">
+                            <span>💰 Caixa Acumulado</span>
+                            <span class="bold positivo">R$ 319.275</span>
+                        </div>
+                        <div class="mes-res-item jose">
+                            <span>Salário José</span>
+                            <span class="bold">R$ 10.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mes-nota">💡 Encerramento dos 12 meses. Caixa acumulado: R$319.275.</div>
+            </div>
+
+        </div>
+
+        <!-- EQUIPE -->
+        <p class="secao-label">evolução da equipe</p>
+        <div class="equipe-wrap">
+            <div class="equipe-row">
+                <div class="eq-periodo">Mês 1–4</div>
+                <div class="eq-corpo"><span class="eq-comp">José R$2.100 + Cauã R$2.100 + Abner R$1.500</span><span
+                        class="eq-folha">Folha: R$ 5.700</span><span class="eq-jose">R$ 2.100</span></div>
+            </div>
+            <div class="equipe-row">
+                <div class="eq-periodo">Mês 5</div>
+                <div class="eq-corpo"><span class="eq-comp">Time 1 ampliado + 2º time contratado (3 exec
+                        R$5.700)</span><span class="eq-folha">Folha: R$ 14.700</span><span class="eq-jose">R$
+                        3.500</span></div>
+            </div>
+            <div class="equipe-row">
+                <div class="eq-periodo">Mês 6</div>
+                <div class="eq-corpo"><span class="eq-comp">+ Financeiro part-time R$3.500</span><span
+                        class="eq-folha">Folha: R$ 18.700</span><span class="eq-jose">R$ 3.500</span></div>
+            </div>
+            <div class="equipe-row">
+                <div class="eq-periodo">Mês 7</div>
+                <div class="eq-corpo"><span class="eq-comp">+ 3º time (3 exec R$5.700) + José sobe</span><span
+                        class="eq-folha">Folha: R$ 24.200</span><span class="eq-jose">R$ 5.000</span></div>
+            </div>
+            <div class="equipe-row">
+                <div class="eq-periodo">Mês 8</div>
+                <div class="eq-corpo"><span class="eq-comp">+ Gestor de times R$4.000</span><span
+                        class="eq-folha">Folha: R$ 29.400</span><span class="eq-jose">R$ 5.000</span></div>
+            </div>
+            <div class="equipe-row">
+                <div class="eq-periodo">Mês 9</div>
+                <div class="eq-corpo"><span class="eq-comp">+ 2 SDRs R$6.000 (cenário agressivo) + José sobe</span><span
+                        class="eq-folha">Folha: R$ 35.400</span><span class="eq-jose">R$ 7.000</span></div>
+            </div>
+            <div class="equipe-row">
+                <div class="eq-periodo">Mês 10</div>
+                <div class="eq-corpo"><span class="eq-comp">Estrutura estabilizada</span><span class="eq-folha">Folha:
+                        R$ 35.400</span><span class="eq-jose">R$ 7.000</span></div>
+            </div>
+            <div class="equipe-row ultimo">
+                <div class="eq-periodo">Mês 11–12</div>
+                <div class="eq-corpo"><span class="eq-comp">José atinge teto — 2º na hierarquia reconhecido</span><span
+                        class="eq-folha">Folha: R$ 38.400</span><span class="eq-jose">R$ 10.000</span></div>
+            </div>
+        </div>
+
+        <!-- COMPARATIVO -->
+        <p class="secao-label">comparativo — 3 cenários</p>
+        <div class="comp-grid">
+            <div class="comp-card">
+                <div class="comp-nome">⚡ Fase 1 — Arranque</div>
+                <div class="comp-sub">Meses 1–4 · Via franquia</div>
+                <div class="comp-row"><span class="comp-label">Clientes/mês</span><span class="comp-val">10</span></div>
+                <div class="comp-row"><span class="comp-label">Valor por cliente</span><span class="comp-val">R$
+                        1.300</span></div>
+                <div class="comp-row"><span class="comp-label">Receita bruta</span><span class="comp-val">R$
+                        70.200</span></div>
+                <div class="comp-row"><span class="comp-label">Pró-labore acum.</span><span class="comp-val">R$
+                        8.775</span></div>
+                <div class="comp-row"><span class="comp-label">Caixa final</span><span class="comp-val">R$ 33.150</span>
+                </div>
+                <div class="comp-meta meta-base">Base para as próximas fases</div>
+            </div>
+            <div class="comp-card conservador">
+                <div class="comp-nome">📈 Conservador</div>
+                <div class="comp-sub">12 meses · ~14 clientes/mês</div>
+                <div class="comp-row"><span class="comp-label">Clientes/mês</span><span class="comp-val">~14 (lead +
+                        você)</span></div>
+                <div class="comp-row"><span class="comp-label">Valor por cliente</span><span class="comp-val">R$
+                        4.810</span></div>
+                <div class="comp-row"><span class="comp-label">Receita bruta</span><span class="comp-val">R$
+                        781.820</span></div>
+                <div class="comp-row"><span class="comp-label">Pró-labore acum.</span><span class="comp-val">R$
+                        104.150</span></div>
+                <div class="comp-row"><span class="comp-label">Caixa final</span><span class="comp-val dest">R$
+                        319.275</span></div>
+                <div class="comp-meta meta-nao">Meta R$1M — não atingida</div>
+            </div>
+            <div class="comp-card agressivo">
+                <div class="comp-nome">🚀 Agressivo</div>
+                <div class="comp-sub">12 meses · 2 SDRs · ~29 clientes/mês</div>
+                <div class="comp-row"><span class="comp-label">Clientes/mês</span><span class="comp-val">~29 (SDRs +
+                        leads)</span></div>
+                <div class="comp-row"><span class="comp-label">Valor por cliente</span><span class="comp-val">R$
+                        4.810</span></div>
+                <div class="comp-row"><span class="comp-label">Receita bruta</span><span class="comp-val dest">R$
+                        1.463.150</span></div>
+                <div class="comp-row"><span class="comp-label">Pró-labore acum.</span><span class="comp-val dest">R$
+                        260.458</span></div>
+                <div class="comp-row"><span class="comp-label">Caixa final</span><span class="comp-val dest">R$
+                        800.872</span></div>
+                <div class="comp-meta meta-ok">✓ Meta R$1M SUPERADA +46%</div>
+            </div>
+        </div>
+
+    </div><!-- /financeiro -->
+
+    <div class="footer-bar">
+        <div>ALPHA ASSESSORIA · <span>FRANQUIA MM</span></div>
+        <div>Planejamento confidencial · Uso interno</div>
+        <div><span>TCC · PROJETO FINAL</span> · 2025</div>
+    </div>
+
+    <script>
+        function trocarAba(id, btn) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            btn.classList.add('active');
+        }
+    </script>
+</body>
+
+</html>
